@@ -79,12 +79,24 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "inlineStyleLanguage": "scss",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public"
-              }
+            "stylePreprocessorOptions": {
+              "includePaths": ["src/styles"]
+            },
+            "includePaths": [
+              "src/assets"
             ],
+             "assets": [
+            {
+              "glob": "**/*",
+              "input": "src/assets",
+              "output": "/assets/"
+            },
+            {
+              "glob": "**/*",
+              "input": "public",
+              "output": "/"
+            }
+          ],
             "styles": [
               "src/styles.scss"
             ]
@@ -92,5 +104,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "e067c5a5-774f-4a7d-a51f-d9eb5613d334"
   }
 }
